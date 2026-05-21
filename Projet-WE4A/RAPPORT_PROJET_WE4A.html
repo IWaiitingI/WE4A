@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rapport Projet GameStore - WE4E</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: white;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        /* COVER PAGE */
+        .cover-page {
+            page-break-after: always;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+            color: white;
+            position: relative;
+        }
+        
+        .cover-page h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            font-weight: 900;
+        }
+        
+        .cover-page .subtitle {
+            font-size: 1.5em;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+        
+        .cover-page .course {
+            font-size: 1.2em;
+            margin-bottom: 60px;
+            opacity: 0.8;
+        }
+        
+        .cover-page .date {
+            font-size: 1em;
+            opacity: 0.7;
+            margin-top: 100px;
+        }
+        
+        /* PAGE BREAK */
+        .page-break {
+            page-break-after: always;
+            height: 50px;
+        }
+        
+        /* TABLE DES MATIÈRES */
+        .toc {
+            page-break-after: always;
+            padding: 40px 0;
+        }
+        
+        .toc h2 {
+            margin-bottom: 30px;
+            color: #0a0e27;
+            border-bottom: 3px solid #dc3545;
+            padding-bottom: 10px;
+        }
+        
+        .toc ul {
+            list-style: none;
+            font-size: 1.1em;
+        }
+        
+        .toc li {
+            margin-bottom: 12px;
+            padding-left: 20px;
+        }
+        
+        .toc li:before {
+            content: "— ";
+            color: #dc3545;
+            font-weight: bold;
+        }
+        
+        .toc li.level-2 {
+            margin-left: 30px;
+            font-size: 0.95em;
+            opacity: 0.8;
+        }
+        
+        .toc li.level-2:before {
+            content: "• ";
+        }
+        
+        /* HEADINGS */
+        h1 {
+            color: #0a0e27;
+            font-size: 2.5em;
+            margin: 40px 0 20px 0;
+            border-bottom: 3px solid #dc3545;
+            padding-bottom: 15px;
+            page-break-after: avoid;
+        }
+        
+        h2 {
+            color: #1a1f3a;
+            font-size: 1.8em;
+            margin: 30px 0 15px 0;
+            page-break-after: avoid;
+            border-left: 5px solid #dc3545;
+            padding-left: 15px;
+        }
+        
+        h3 {
+            color: #2d3561;
+            font-size: 1.3em;
+            margin: 20px 0 10px 0;
+            page-break-after: avoid;
+        }
+        
+        h4 {
+            color: #3d4571;
+            font-size: 1.1em;
+            margin: 15px 0 8px 0;
+            page-break-after: avoid;
+        }
+        
+        /* PARAGRAPHS & TEXT */
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        
+        strong {
+            color: #dc3545;
+            font-weight: 600;
+        }
+        
+        em {
+            font-style: italic;
+            color: #666;
+        }
+        
+        /* LISTS */
+        ul, ol {
+            margin-left: 30px;
+            margin-bottom: 15px;
+        }
+        
+        li {
+            margin-bottom: 8px;
+        }
+        
+        /* BOXES & HIGHLIGHTS */
+        .highlight-box {
+            background: #f0f4f8;
+            border-left: 4px solid #dc3545;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+            page-break-inside: avoid;
+        }
+        
+        .highlight-box h4 {
+            color: #dc3545;
+            margin-top: 0;
+        }
+        
+        .info-box {
+            background: #e3f2fd;
+            border-left: 4px solid #1976d2;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        
+        .success-box {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        
+        /* TABLES */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            page-break-inside: avoid;
+        }
+        
+        th {
+            background: #0a0e27;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        
+        /* CODE */
+        code {
+            background: #f5f5f5;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #d63384;
+        }
+        
+        pre {
+            background: #2d3561;
+            color: #fff;
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-size: 0.85em;
+            page-break-inside: avoid;
+        }
+        
+        pre code {
+            background: none;
+            color: #fff;
+            padding: 0;
+        }
+        
+        /* IMAGES */
+        img {
+            max-width: 100%;
+            height: auto;
+            margin: 20px 0;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            page-break-inside: avoid;
+        }
+        
+        .image-caption {
+            text-align: center;
+            font-size: 0.9em;
+            color: #666;
+            margin-top: -10px;
+            margin-bottom: 20px;
+        }
+        
+        /* SECTION CARDS */
+        .section-card {
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 20px;
+            margin: 15px 0;
+            page-break-inside: avoid;
+        }
+        
+        .section-card.tech {
+            background: #f0f7ff;
+            border-left: 4px solid #0066cc;
+        }
+        
+        /* FOOTER */
+        .footer {
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid #ccc;
+            text-align: center;
+            color: #666;
+            font-size: 0.9em;
+        }
+        
+        /* PRINT STYLES */
+        @media print {
+            body {
+                margin: 0;
+                padding: 0;
+            }
+            .page-break {
+                page-break-after: always;
+            }
+        }
+        
+        .badge {
+            display: inline-block;
+            background: #dc3545;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-right: 5px;
+        }
+        
+        .badge.primary {
+            background: #0066cc;
+        }
+        
+        .badge.success {
+            background: #28a745;
+        }
+        
+        .architecture-diagram {
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+            font-family: monospace;
+            white-space: pre;
+            overflow-x: auto;
+            page-break-inside: avoid;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ==================== PAGE DE COUVERTURE ==================== -->
+<div class="cover-page">
+    <h1>GameStore</h1>
+    <div class="subtitle">Plateforme de Vente de Jeux Vidéo</div>
+    <div class="course">Rapport Projet WE4E</div>
+    <div class="course">Quentin RICCI - Fares GRIEF - Mohamed EL AZRAK</div>
+    <div class="date">Mai 2026</div>
+</div>
+
+<!-- ==================== TABLE DES MATIÈRES ==================== -->
+<div class="toc">
+    <h2>Table des Matières</h2>
+    <ul>
+        <li>1. Introduction</li>
+        <li>2. Présentation Générale du Projet
+            <ul class="level-2">
+                <li>Contexte et Objectifs</li>
+                <li>Technologies Utilisées</li>
+                <li>Fonctionnalités Principales</li>
+            </ul>
+        </li>
+        <li>3. Architecture Technique
+            <ul class="level-2">
+                <li>Structure du Projet</li>
+                <li>Pattern MVC</li>
+                <li>Couches de l'Application</li>
+            </ul>
+        </li>
+        <li>4. Analyse HTML/CSS
+            <ul class="level-2">
+                <li>Structure HTML</li>
+                <li>Système de Couleurs</li>
+                <li>Responsive Design</li>
+            </ul>
+        </li>
+        <li>5. Analyse PHP
+            <ul class="level-2">
+                <li>Gestion des Contrôleurs</li>
+                <li>Modèles et Données</li>
+                <li>Sécurité et Authentification</li>
+            </ul>
+        </li>
+        <li>6. Analyse JavaScript
+            <ul class="level-2">
+                <li>Interactivité Client</li>
+                <li>Gestion du Panier</li>
+                <li>Requêtes AJAX</li>
+            </ul>
+        </li>
+        <li>7. Fonctionnalités Principales
+            <ul class="level-2">
+                <li>Catalogue de Jeux</li>
+                <li>Système d'Authentification</li>
+                <li>Gestion du Panier</li>
+                <li>Système d'Avis</li>
+                <li>Panel d'Administration</li>
+            </ul>
+        </li>
+        <li>8. Conclusion</li>
+    </ul>
+</div>
+
+<div class="page-break"></div>
+
+<!-- ==================== 1. INTRODUCTION ==================== -->
+<h1>1. Introduction</h1>
+
+<p>Ce rapport présente une analyse du projet <strong>GameStore</strong>, une plateforme de commerce électronique spécialisée dans la vente de jeux vidéo, développée dans le cadre du cours <strong>WE4E</strong>. Le projet repose sur les technologies web fondamentales : <strong>HTML</strong>, <strong>CSS</strong>, <strong>PHP</strong> et <strong>JavaScript</strong>.</p>
+
+<p>Le rapport se concentre sur les aspects frontend et backend en PHP, en décrivant l'architecture choisie, les détails d'implémentation et les fonctionnalités de l'application.</p>
+
+
+<div class="page-break"></div>
+
+<!-- ==================== 2. PRÉSENTATION GÉNÉRALE ==================== -->
+<h1>2. Présentation Générale du Projet</h1>
+
+<h2>2.1 Contexte et Objectifs</h2>
+
+<p>GameStore est une plateforme de commerce électronique dédiée à la vente de jeux vidéo. Les utilisateurs peuvent :</p>
+
+<ul>
+    <li>Parcourir un catalogue de jeux vidéo</li>
+    <li>Filtrer les jeux par catégorie et plateforme (PC/Console)</li>
+    <li>Ajouter des jeux au panier et procéder au paiement</li>
+    <li>Laisser des avis et noter les jeux</li>
+    <li>Consulter l'historique de leurs commandes</li>
+</ul>
+
+<p>Les administrateurs disposent d'un panel de gestion permettant de :</p>
+
+<ul>
+    <li>Ajouter, modifier et supprimer des jeux</li>
+    <li>Gérer les catégories et plateformes</li>
+    <li>Consulter l'historique des commandes</li>
+</ul>
+
+<h2>2.2 Technologies Utilisées</h2>
+
+<table>
+    <tr>
+        <th>Catégorie</th>
+        <th>Technologies</th>
+        <th>Version/Description</th>
+    </tr>
+    <tr>
+        <td><strong>Frontend</strong></td>
+        <td>HTML5, CSS3, JavaScript (Vanilla)</td>
+        <td>Sans framework JS, CSS personnalisé + Bootstrap 5</td>
+    </tr>
+    <tr>
+        <td><strong>Backend</strong></td>
+        <td>PHP</td>
+        <td>PHP 8.2+, Architecture MVC personnalisée</td>
+    </tr>
+    <tr>
+        <td><strong>Base de Données</strong></td>
+        <td>MySQL/MariaDB</td>
+        <td>PDO pour la couche de données</td>
+    </tr>
+    <tr>
+        <td><strong>Framework CSS</strong></td>
+        <td>Bootstrap 5.3</td>
+        <td>CDN, thème personnalisé</td>
+    </tr>
+    <tr>
+        <td><strong>Stockage Client</strong></td>
+        <td>localStorage</td>
+        <td>Panier persistant côté client</td>
+    </tr>
+</table>
+
+<h2>2.3 Fonctionnalités Principales</h2>
+
+<div class="success-box">
+    <h4>Fonctionnalités Implémentées</h4>
+    <ul>
+        <li><strong>Authentification :</strong> Inscription/Connexion sécurisée avec hachage BCRYPT</li>
+        <li><strong>Catalogue :</strong> Affichage filtrable et paginé des jeux</li>
+        <li><strong>Détail Produit :</strong> Page détaillée avec plateformes et avis</li>
+        <li><strong>Panier :</strong> Gestion complète stockée dans localStorage</li>
+        <li><strong>Commandes :</strong> Historique et détails des achats utilisateur</li>
+        <li><strong>Avis/Notes :</strong> Système d'avis et notation des jeux</li>
+        <li><strong>Admin Panel :</strong> Gestion complète du catalogue</li>
+        <li><strong>Codes Promo :</strong> Application de réductions (GAMER10, SAVE20, WELCOME)</li>
+    </ul>
+</div>
+
+<div class="page-break"></div>
+
+<!-- ==================== 3. ARCHITECTURE TECHNIQUE ==================== -->
+<h1>3. Architecture Technique</h1>
+
+
+<h2>3.1 Pattern MVC</h2>
+
+<p>L'application repose sur une <strong>architecture MVC</strong> qui sépare clairement les responsabilités :</p>
+
+<div class="section-card tech">
+    <h4>Model — Couche Données</h4>
+    <p>Les modèles héritent de la classe abstraite <code>Model</code> et prennent en charge :</p>
+    <ul>
+        <li>Les requêtes SQL préparées (protection contre les injections)</li>
+        <li>La récupération et la transformation des données</li>
+        <li>La logique métier liée aux données</li>
+    </ul>
+    <p><strong>Exemple :</strong> <code>GameModel::getAll()</code> récupère tous les jeux avec filtres</p>
+</div>
+
+<div class="section-card tech">
+    <h4>View — Couche Présentation</h4>
+    <p>Les vues sont des fichiers PHP qui :</p>
+    <ul>
+        <li>Reçoivent les données du contrôleur via <code>extract()</code></li>
+        <li>Affichent le contenu HTML/CSS</li>
+        <li>Incluent du JavaScript pour l'interactivité</li>
+    </ul>
+</div>
+
+<div class="section-card tech">
+    <h4>Controller — Logique Métier</h4>
+    <p>Les contrôleurs héritent de <code>Controller</code> et ont pour rôle de :</p>
+    <ul>
+        <li>Traiter les requêtes utilisateur</li>
+        <li>Orchestrer les modèles et vues</li>
+        <li>Gérer la sécurité (authentification, autorisation)</li>
+        <li>Effectuer les redirections et validations</li>
+    </ul>
+</div>
+
+<h2>3.3 Couches de l'Application</h2>
+
+<h3>Couche de Base de Données</h3>
+
+<p>La classe <code>Database</code> implémente le pattern <strong>Singleton</strong> pour garantir une connexion unique :</p>
+
+<pre><code>class Database {
+    private static ?PDO $instance = null;
+    
+    public static function getInstance(): PDO {
+        if (self::$instance === null) {
+            self::$instance = new PDO(
+                "mysql:host=..." . DB_NAME . "...",
+                DB_USER,
+                DB_PASS
+            );
+        }
+        return self::$instance;
+    }
+}</code></pre>
+
+<p>Ce choix présente plusieurs avantages :</p>
+<ul>
+    <li>Une seule connexion à la base de données par requête</li>
+    <li>Utilisation de PDO (protection contre les injections SQL)</li>
+    <li>Configuration centralisée</li>
+</ul>
+
+<h3>Authentification et Sécurité</h3>
+
+<p>L'accès aux ressources protégées est contrôlé via des méthodes dédiées dans le contrôleur de base :</p>
+
+<pre><code>// Vérification de l'authentification
+protected function requireAuth(): void {
+    if (!isset($_SESSION['user_id'])) {
+        $this->redirect('/connexion.php');
+    }
+}
+
+// Vérification du rôle admin
+protected function requireAdmin(): void {
+    if (!isset($_SESSION['role']) || 
+        $_SESSION['role'] !== 'admin') {
+        $this->redirect('/index.php');
+    }
+}</code></pre>
+
+<div class="page-break"></div>
+
+<!-- ==================== 4. ANALYSE HTML/CSS ==================== -->
+<h1>4. Analyse HTML/CSS</h1>
+
+<h2>4.1 Structure HTML</h2>
+
+<h3>Doctype et Balises Sémantiques</h3>
+
+<p>Le projet respecte les bonnes pratiques HTML5 :</p>
+
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;GameStore&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;nav&gt;...&lt;/nav&gt;
+    &lt;main&gt;...&lt;/main&gt;
+    &lt;footer&gt;...&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+
+<h3>Layouts et Réutilisabilité</h3>
+
+<p>Pour éviter la duplication de code, un système de layouts centralisés est utilisé :</p>
+
+<pre><code>// app/views/layouts/main.php
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+...
+&lt;nav&gt; ... &lt;/nav&gt;
+&lt;?php require $content; ?&gt;
+&lt;script&gt; ... &lt;/script&gt;
+&lt;/html&gt;</code></pre>
+
+<p>Chaque page rendue appelle :</p>
+<pre><code>$this->render('layouts/main', [
+    'content' => 'admin/list_games',
+    'jeux'    => $jeux,
+]);</code></pre>
+
+<h3>Formulaires et Validation</h3>
+
+<p>Les formulaires tirent parti des attributs HTML5 pour la validation côté client :</p>
+
+<pre><code>&lt;input type="email" required&gt;
+&lt;input type="password" minlength="8" required&gt;
+&lt;select class="form-select" required&gt;
+&lt;textarea class="form-control" required&gt;&lt;/textarea&gt;</code></pre>
+
+
+<h2>4.2 Responsive Design</h2>
+
+<p>Le responsive design repose sur Bootstrap 5 combiné à du CSS personnalisé :</p>
+
+<ul>
+    <li><strong>Breakpoints Bootstrap :</strong> xs, sm, md, lg, xl, xxl</li>
+    <li><strong>Grille Fluide :</strong> <code>col-md-6</code>, <code>col-lg-8</code>, etc.</li>
+    <li><strong>Flexbox :</strong> Alignement automatique du contenu</li>
+    <li><strong>Images :</strong> <code>max-width: 100%</code> pour adaptation à la taille de l'écran</li>
+</ul>
+
+<h3>Exemples Responsive</h3>
+
+<pre><code>&lt;div class="row g-4"&gt;
+    &lt;div class="col-md-6 col-lg-3"&gt;...&lt;/div&gt;
+    &lt;div class="col-md-6 col-lg-3"&gt;...&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class="d-none d-md-block"&gt;Visible sur md+&lt;/div&gt;
+&lt;div class="d-md-none"&gt;Visible sur mobile&lt;/div&gt;</code></pre>
+
+<h2>4.3 Composants CSS Personnalisés</h2>
+
+
+<h3>Cartes de Produits</h3>
+<pre><code>.card-game {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}</code></pre>
+
+<h3>Panier (localStorage)</h3>
+<pre><code>.cart-item {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    background-color: var(--bg-card);
+    padding: 1.5rem;
+    border-radius: 8px;
+}</code></pre>
+
+<div class="page-break"></div>
+
+<!-- ==================== 5. ANALYSE PHP ==================== -->
+<h1>5. Analyse PHP</h1>
+
+<h2>5.1 Architecture des Contrôleurs</h2>
+
+<h3>AuthController — Gestion de l'Authentification</h3>
+
+<p>Le contrôleur d'authentification gère l'inscription et la connexion des utilisateurs :</p>
+
+<pre><code>class AuthController extends Controller {
+    public function login(): void {
+        $error = null;
+        
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $email = $_POST['email'] ?? '';
+            $password = $_POST['password'] ?? '';
+            
+            $user = $this->userModel->findByEmail($email);
+            
+            if ($user && password_verify($password, $user['password'])) {
+                $_SESSION['user_id'] = $user['id_user'];
+                $_SESSION['role'] = $user['role'];
+                $this->redirect('index.php');
+            }
+        }
+        
+        $this->render('layouts/auth', [...]);
+    }
+}</code></pre>
+
+<div class="highlight-box">
+    <h4>Sécurité Implémentée</h4>
+    <ul>
+        <li><strong>Hachage BCRYPT :</strong> via <code>password_hash()</code> et <code>password_verify()</code></li>
+        <li><strong>Validation Email :</strong> <code>filter_var(email, FILTER_VALIDATE_EMAIL)</code></li>
+        <li><strong>Contrainte de Mot de Passe :</strong> Minimum 8 caractères, majuscule, minuscule, chiffre</li>
+        <li><strong>Prévention des Doublons :</strong> Vérification de l'email avant inscription</li>
+    </ul>
+</div>
+
+<h3>GameController — Gestion du Catalogue</h3>
+
+<p>Ce contrôleur gère l'affichage de la liste des jeux et leurs pages de détail :</p>
+
+<pre><code>public function index(): void {
+    $filters = [
+        'platform' => $_GET['platform'] ?? null,
+        'category' => $_GET['category'] ?? 0,
+        'search'   => $_GET['search'] ?? '',
+        'sort'     => $_GET['sort'] ?? 'news',
+    ];
+    
+    $games = $this->gameModel->getAll($filters);
+    
+    $this->render('layouts/main', [
+        'content' => 'game/index',
+        'games'   => $games,
+    ]);
+}</code></pre>
+
+<h3>AdminController — Panel Administration</h3>
+
+<p>L'accès au panel est restreint aux administrateurs :</p>
+
+<pre><code>public function listGames(): void {
+    $this->requireAdmin(); // Vérification rôle admin
+    $jeux = $this->gameModel->getAllForAdmin();
+    
+    $this->render('layouts/main', [
+        'content' => 'admin/list_games',
+        'jeux'    => $jeux,
+    ]);
+}</code></pre>
+
+<h2>5.2 Modèles et Requêtes SQL</h2>
+
+<h3>Classe Model Abstraite</h3>
+
+<pre><code>abstract class Model {
+    protected PDO $db;
+    
+    public function __construct() {
+        $this->db = Database::getInstance();
+    }
+}</code></pre>
+
+<h3>GameModel — Récupération avec Filtres</h3>
+
+<p>Exemple de requête avec filtrage dynamique :</p>
+
+<pre><code>public function getAll(array $filters = []): array {
+    $sql = "SELECT j.*, GROUP_CONCAT(c.libelle SEPARATOR ', ') 
+            FROM jeux j
+            LEFT JOIN categories_jeux cj ON j.id_jeu = cj.id_jeu
+            LEFT JOIN categories c ON cj.id_categorie = c.id_cat
+            LEFT JOIN dispos_platforme pj ON j.id_jeu = pj.id_jeux
+            LEFT JOIN plateforme p ON pj.id_plateforme = p.id_plateforme";
+    
+    $conditions = [];
+    $params = [];
+    
+    if ($platform === 'PC') {
+        $conditions[] = "p.nom_plateforme = 'PC'";
+    }
+    
+    if ($catId > 0) {
+        $conditions[] = "j.id_jeu IN (SELECT id_jeu FROM categories_jeux 
+                        WHERE id_categorie = :cat_id)";
+        $params[':cat_id'] = $catId;
+    }
+    
+    if (!empty($conditions)) {
+        $sql .= " WHERE " . implode(" AND ", $conditions);
+    }
+    
+    $stmt = $this->db->prepare($sql);
+    $stmt->execute($params);
+    return $stmt->fetchAll();
+}</code></pre>
+
+
+<h3>ReviewModel — Système d'Avis</h3>
+
+<pre><code>public function create(int $userId, int $gameId, 
+                      string $comment, int $rating): void {
+    $stmt = $this->db->prepare(
+        "INSERT INTO avis (id_utilisateur, id_jeu, com, note) 
+         VALUES (?, ?, ?, ?)"
+    );
+    $stmt->execute([$userId, $gameId, $comment, $rating]);
+}</code></pre>
+
+<h2>5.3 Validation et Gestion des Erreurs</h2>
+
+<h3>Validation de Formulaire</h3>
+
+<pre><code>if (isset($_POST['prix'])) {
+    $prix = floatval($_POST['prix']);
+    if ($prix <= 0) {
+        $error = "Le prix doit être positif";
+    }
+}
+
+if (strlen($password) < 8) {
+    $errors[] = "Le mot de passe trop court";
+}</code></pre>
+
+<h3>Gestion des Exceptions PDO</h3>
+
+<pre><code>try {
+    $stmt = $this->db->prepare($sql);
+    $stmt->execute($params);
+} catch (PDOException $e) {
+    die("Erreur base de données: " . $e->getMessage());
+}</code></pre>
+
+<h2>5.4 Sessions et Authentification</h2>
+
+<pre><code>session_start(); // Démarre la session
+
+// Stockage des données utilisateur après connexion
+$_SESSION['user_id'] = $user['id_user'];
+$_SESSION['nom'] = $user['nom'];
+$_SESSION['role'] = $user['role'];
+
+// Vérification dans le contrôleur
+if (!isset($_SESSION['user_id'])) {
+    $this->redirect('connexion.php');
+}
+
+// Déconnexion
+session_destroy();
+header("Location: index.php");</code></pre>
+
+<div class="page-break"></div>
+
+<!-- ==================== 6. ANALYSE JAVASCRIPT ==================== -->
+<h1>6. Analyse JavaScript</h1>
+
+<h2>6.1 Organisation du Code JavaScript</h2>
+
+<p>Le projet utilise du <strong>JavaScript</strong> sans framework, intégré directement dans les vues PHP selon deux approches :</p>
+
+<ul>
+    <li><strong>Code embarqué :</strong> balises &lt;script&gt; dans les vues PHP</li>
+    <li><strong>Gestionnaires d'événements :</strong> attributs onclick, onchange dans le HTML</li>
+</ul>
+
+<h2>6.2 Gestion du Panier (localStorage)</h2>
+
+<h3>Structure des Données</h3>
+
+<pre><code>// Format d'un article dans localStorage
+{
+  "id": "5",
+  "title": "Elden Ring",
+  "price": 59.99,
+  "image": "...",
+  "quantity": 2,
+  "stock": 100
+}</code></pre>
+
+<h3>Fonctions Principales</h3>
+
+<pre><code>// Lire le panier
+function getCart() {
+    return JSON.parse(localStorage.getItem('gameCart')) || [];
+}
+
+// Sauvegarder le panier
+function saveCart(cart) {
+    localStorage.setItem('gameCart', JSON.stringify(cart));
+    updateCartBadge();
+}
+
+// Ajouter un article au panier
+function addToCart(btn) {
+    const id = btn.dataset.id;
+    const title = btn.dataset.title;
+    const price = parseFloat(btn.dataset.price);
+    const image = btn.dataset.image;
+    const stock = parseInt(btn.dataset.stock) || 0;
+    
+    let cart = getCart();
+    const existing = cart.find(i => i.id == id);
+    
+    if (existing) {
+        if (existing.quantity >= stock) {
+            showStockWarning(id);
+            return;
+        }
+        existing.quantity++;
+    } else {
+        cart.push({
+            id, title, price, image, stock, quantity: 1
+        });
+    }
+    
+    saveCart(cart);
+}</code></pre>
+
+<h3>Modification du Panier</h3>
+
+<pre><code>function updateQuantity(id, change) {
+    let cart = getCart();
+    const item = cart.find(i => i.id == id);
+    
+    if (item) {
+        if (change > 0 && item.quantity >= item.stock) {
+            showStockWarning(id);
+            return;
+        }
+        
+        item.quantity += change;
+        if (item.quantity <= 0) {
+            cart = cart.filter(i => i.id != id);
+        }
+        
+        saveCart(cart);
+        loadCart();
+    }
+}
+
+function removeItem(id) {
+    saveCart(getCart().filter(i => i.id != id));
+    loadCart();
+}</code></pre>
+
+<h2>6.3 Codes Promo et Calcul du Total</h2>
+
+<pre><code>const PROMO_CODES = {
+    'GAMER10': 10,   // 10% de réduction
+    'SAVE20':  20,   // 20% de réduction
+    'WELCOME': 15,   // 15% de réduction
+};
+
+let activeDiscount = 0;
+
+function applyPromo() {
+    const code = document.getElementById('promoCode')
+                 .value.trim().toUpperCase();
+    const msgEl = document.getElementById('promoMsg');
+    
+    if (PROMO_CODES[code] !== undefined) {
+        activeDiscount = PROMO_CODES[code];
+        msgEl.innerHTML = `&lt;span class="text-success"&gt;
+            Code appliqué : -${activeDiscount}%
+        &lt;/span&gt;`;
+        updateSummary();
+    } else {
+        activeDiscount = 0;
+        msgEl.innerHTML = `&lt;span class="text-danger"&gt;
+            Code invalide
+        &lt;/span&gt;`;
+        updateSummary();
+    }
+}
+
+function updateSummary() {
+    const cart = getCart();
+    const subtotal = cart.reduce((s, i) => 
+        s + (i.price * i.quantity), 0);
+    const discAmt = subtotal * (activeDiscount / 100);
+    const total = subtotal - discAmt;
+    
+    document.getElementById('subtotal').textContent = 
+        subtotal.toFixed(2) + '€';
+    document.getElementById('discount').textContent = 
+        '-' + discAmt.toFixed(2) + '€';
+    document.getElementById('total').textContent = 
+        total.toFixed(2) + '€';
+}</code></pre>
+
+<h2>6.4 Requêtes AJAX</h2>
+
+<h3>Filtrage Dynamique des Jeux</h3>
+
+<pre><code>function updateGames() {
+    const sort = document.getElementById('sortSelect').value;
+    const category = document.getElementById('categorySelect').value;
+    const search = document.getElementById('searchInput').value;
+    const platform = new URLSearchParams(window.location.search)
+                    .get('platform') || '';
+    
+    const container = document.getElementById('games-container');
+    container.style.opacity = '0.5';
+    
+    fetch(`script.php?sort=${sort}&category=${category}
+           &search=${encodeURIComponent(search)}
+           &platform=${platform}`)
+        .then(res => res.text())
+        .then(data => {
+            container.innerHTML = data;
+            container.style.opacity = '1';
+        });
+}</code></pre>
+
+<h3>Validation de Commande Asynchrone</h3>
+
+<pre><code>document.getElementById('checkoutBtn')
+  .addEventListener('click', async () => {
+    const cart = getCart();
+    
+    if (cart.length === 0) {
+        showToast('Votre panier est vide !', 'warning');
+        return;
+    }
+    
+    const btn = document.getElementById('checkoutBtn');
+    btn.disabled = true;
+    btn.innerHTML = '&lt;span class="spinner-border spinner-border-sm 
+                     me-2"&gt;&lt;/span&gt;Traitement…';
+    
+    try {
+        const resp = await fetch('panier.php?action=checkout', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ cart }),
+        });
+        
+        const result = await resp.json();
+        
+        if (result.success) {
+            localStorage.removeItem('gameCart');
+            updateCartBadge();
+            document.getElementById('cartItems').innerHTML = 
+                `...message de confirmation...`;
+        }
+    } catch (error) {
+        console.error('Erreur checkout:', error);
+    }
+});</code></pre>
+
+<h2>6.5 Fonctions Utilitaires</h2>
+
+<h3>Badge du Panier</h3>
+
+<pre><code>function updateCartBadge() {
+    const cart = getCart();
+    const total = cart.reduce((n, i) => n + i.quantity, 0);
+    const badge = document.getElementById('cartBadge');
+    
+    if (!badge) return;
+    
+    if (total > 0) {
+        badge.textContent = total;
+        badge.style.display = 'inline-block';
+    } else {
+        badge.style.display = 'none';
+    }
+}</code></pre>
+
+<h3>Alerte de Stock</h3>
+
+<pre><code>function showStockWarning(id) {
+    const btns = document.querySelectorAll(
+        `[onclick="updateQuantity('${id}', 1)"]`
+    );
+    btns.forEach(btn => {
+        const orig = btn.textContent;
+        btn.textContent = '✗';
+        btn.style.background = '#dc3545';
+        setTimeout(() => {
+            btn.textContent = orig;
+            btn.style.background = '';
+        }, 1000);
+    });
+}</code></pre>
+
+<h2>6.6 Pistes d'Amélioration</h2>
+
+<div class="highlight-box">
+    <h4>Améliorations Envisageables</h4>
+    <ul>
+        <li>Introduire <strong>TypeScript</strong> pour bénéficier du typage statique</li>
+        <li>Passer à un <strong>framework JS</strong> (React ou Vue) si la complexité de l'interface augmente</li>
+        <li>Optimiser les images (format WebP, chargement différé)</li>
+    </ul>
+</div>
+
+<div class="page-break"></div>
+
+<!-- ==================== 7. FONCTIONNALITÉS PRINCIPALES ==================== -->
+<h1>7. Fonctionnalités Principales</h1>
+
+<h2>7.1 Système d'Authentification</h2>
+
+<h3>Inscription</h3>
+
+<p>L'inscription inclut une validation côté serveur :</p>
+
+<ul>
+    <li>Validation du format de l'email et vérification de son unicité</li>
+    <li>Contraintes sur le mot de passe : minimum 8 caractères, majuscule, minuscule, chiffre</li>
+    <li>Confirmation du mot de passe</li>
+    <li>Stockage avec hachage BCRYPT</li>
+</ul>
+
+<h3>Connexion</h3>
+
+<p>L'authentification se fait par email et mot de passe :</p>
+
+<ul>
+    <li>Données utilisateur stockées en session</li>
+    <li>Rôle attribué automatiquement (client par défaut)</li>
+    <li>Redirection adaptée selon le rôle</li>
+</ul>
+
+</ul>
+
+<h2>7.2 Gestion du Panier</h2>
+
+<h3>Ajout au Panier</h3>
+
+<ul>
+    <li>Persistance des données via localStorage</li>
+    <li>Badge de comptage mis à jour en temps réel</li>
+    <li>Vérification du stock avant ajout</li>
+    <li>Retour visuel si le stock maximum est atteint</li>
+</ul>
+
+<h3>Consultation du Panier</h3>
+
+<ul>
+    <li>Liste des articles avec images et prix</li>
+    <li>Modification des quantités (+/-)</li>
+    <li>Suppression d'articles</li>
+    <li>Calcul automatique du total</li>
+    <li>Application de codes promo</li>
+</ul>
+
+<h3>Codes Promo Disponibles</h3>
+
+<table>
+    <tr>
+        <th>Code</th>
+        <th>Réduction</th>
+        
+    </tr>
+    <tr>
+        <td>GAMER10</td>
+        <td>10%</td>
+        
+    </tr>
+    <tr>
+        <td>SAVE20</td>
+        <td>20%</td>
+        
+    </tr>
+    <tr>
+        <td>WELCOME</td>
+        <td>15%</td>
+        
+    </tr>
+</table>
+
+<h2>7.3 Détail Produit</h2>
+
+<p>La page de détail d'un jeu affiche :</p>
+
+<ul>
+    <li>Image du jeu</li>
+    <li>Description et prix</li>
+    <li>Catégories (badges)</li>
+    <li>Plateformes disponibles</li>
+    <li>Note moyenne</li>
+    <li>Avis des utilisateurs avec filtrage</li>
+</ul>
+
+<h2>7.4 Système d'Avis et Notes</h2>
+
+<p>Les utilisateurs connectés peuvent :</p>
+
+<ul>
+    <li>Laisser un commentaire sur un jeu</li>
+    <li>Donner une note de 1 à 5 étoiles</li>
+    <li>Consulter les avis des autres utilisateurs</li>
+</ul>
+
+<p>La contrainte d'un seul avis par utilisateur par jeu est appliquée côté serveur.</p>
+
+<h2>7.5 Panel Administration</h2>
+
+<h3>Gestion des Jeux</h3>
+
+<p>Les administrateurs peuvent :</p>
+
+<ul>
+    <li><strong>Ajouter :</strong> un nouveau jeu avec titre, description, prix et image</li>
+    <li><strong>Modifier :</strong> tous les champs d'un jeu existant</li>
+    <li><strong>Supprimer :</strong> retirer un jeu du catalogue</li>
+    <li><strong>Associer :</strong> des catégories et plateformes à un jeu</li>
+</ul>
+
+<h3>Gestion des Commandes</h3>
+
+<p>Le panel donne accès à l'historique complet des commandes, avec pour chaque entrée :</p>
+
+<ul>
+    <li>Informations sur le client</li>
+    <li>Liste des jeux commandés</li>
+    <li>Date et montant total</li>
+</ul>
+
+
+
+<div class="page-break"></div>
+
+
+<!-- ==================== 8. CONCLUSION ==================== -->
+<h1>8. Conclusion</h1>
+
+<h2>8.1 Résumé du Projet</h2>
+
+<p><strong>GameStore</strong> est une application web fonctionnelle qui couvre l'ensemble des aspects d'un site de commerce électronique : gestion des utilisateurs, catalogue produits, panier, commandes et administration.</p>
+
+<ul>
+    <li>Une <strong>architecture backend structurée</strong> en PHP avec pattern MVC</li>
+    <li>Une <strong>interface frontend</strong> en HTML5, CSS3 et Bootstrap</li>
+    <li>De l'<strong>interactivité côté client</strong> en JavaScript</li>
+    <li>Une <strong>base de données relationnelle</strong> permettant un stockage efficace des données</li>
+</ul>
+
+<h2>8.2 Conclusion Générale</h2>
+
+<p>L'application est fonctionnelle, sécurisée et structurée de façon à pouvoir évoluer. Les fondations techniques sont solides : l'architecture MVC facilite la maintenance et l'ajout de nouvelles fonctionnalités, tandis que les choix en matière de sécurité (PDO, BCRYPT, contrôle des rôles) correspondent aux standards attendus.</p>
+
+<p>Les principales pistes d'amélioration concernent la montée en charge (cache, pagination serveur), la couverture par des tests automatisés et l'adoption progressive d'outils plus avancés côté frontend. Ces évolutions seraient naturelles dans une suite donnée à ce projet.</p>
+
+<div class="footer">
+    <p>Rapport Projet WE4E</p>
+    <p>Mai 2026</p>
+</div>
+
+</body>
+</html>
